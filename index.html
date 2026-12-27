@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#151124"><link rel="icon" href="./favicon.svg">
+<script>
+// Keep invitations and character links shared from the existing game working.
+(() => {
+ const query = new URLSearchParams(location.search);
+ const room = query.get('room') || '', mode = query.get('play'), hero = query.get('hero');
+ if (room || mode === 'join' || mode === 'host') {
+   const online = new URL('https://plouphy.tuftedocean64.chatgpt.site/');
+   online.searchParams.set('play', room ? 'join' : mode);
+   if (/^[a-z0-9]{6}$/i.test(room)) online.searchParams.set('room', room);
+   location.replace(online.href);
+ } else if (/^[0-6]$/.test(hero || '')) {
+   location.replace('./game/index.html?hero='+hero);
+ }
+})();
+</script>
+<title>Plouphy · A pixel survival adventure</title>
+<meta name="description" content="Explore a world shaped by your seed. Meet seven heroes, build with friends and challenge Vesper. Play Plouphy in your browser or download it for Android.">
+<meta property="og:image" content="./game/valley.png"><meta property="og:title" content="Plouphy">
+<link rel="preload" href="./game/type.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="./journey/world.css">
+<script defer src="./journey/world.js"></script>
+</head><body>
+<main>
+<section id="surface" class="layer" aria-label="Plouphy">
+ <picture><source media="(max-aspect-ratio: 4/5)" srcset="./journey/tall.webp"><img class="backdrop" alt="" width="1672" height="941" fetchpriority="high" src="./journey/valley.webp"></picture>
+ <canvas class="dust" aria-hidden="true"></canvas>
+ <nav class="tools">
+  <button id="language" class="wood" lang="ar" type="button"><img class="ico" src="./journey/world.png" alt=""><span>عربي</span></button>
+  <button id="guide" class="wood" type="button"><img class="ico" src="./journey/guide.png" alt=""><span data-ar="طريقة اللعب">How to play</span></button>
+  <button id="audio" class="wood square" type="button" aria-label="Enable sound" title="Enable sound" aria-pressed="false"><img class="ico" src="./journey/mute.png" alt=""></button>
+  <button id="motion" class="wood square" type="button" aria-label="Pause animations" title="Pause animations" aria-pressed="false"><span aria-hidden="true"></span></button>
+ </nav>
+ <div class="intro">
+  <h1><img src="./journey/logo.png" width="162" height="49" draggable="false" alt="Plouphy"><i></i><i></i><i></i></h1>
+  <p class="tag"><span data-ar="مغامرة بقاء من لاعب واحد إلى ١٠ لاعبين">A survival adventure for 1 to 10 players</span></p>
+  <div class="play-set">
+  <a class="menu sunny" data-play href="./game/index.html"><img class="ico" src="./journey/sword.png" alt=""><span data-ar="العب في المتصفح">Play in browser</span></a>
+  <button class="menu apk" type="button"><svg class="ico" aria-hidden="true" viewBox="0 0 20 20" shape-rendering="crispEdges">
+<path fill="#382334" d="M4 0h2v2h2v1h4V2h2V0h2v3h-1v1h2v3h2v8h-3v2h-2v3h-4v-3h0v3H6v-3H4v-2H1V7h2V4h2V3H4z"/>
+<path fill="#76b942" d="M5 1h1v2H5zm9 0h1v2h-1zM6 4h8v1h1v1h1v2H4V6h1V5h1zM5 9h10v7H5zM2 8h2v6H2zm14 0h2v6h-2zM7 16h2v3H7zm4 0h2v3h-2z"/>
+<path fill="#cdec74" d="M5 6h1V5h8v1H7v2H5zm0 3h10v1H7v5H5zm-3 0h1v4H2z"/><path fill="#32203b" d="M7 6h1v1H7zm5 0h1v1h-1z"/></svg><span data-ar="تحميل APK">Download APK</span></button>
+  <div class="result" role="status"></div>
+</div>
+ </div>
+ <a href="#heroes" class="descend"><img class="ico" src="./journey/pick.png" alt=""><span data-ar="احفر أعمق">Dig deeper</span></a>
+</section>
+<div class="seam earth" aria-hidden="true"><canvas></canvas></div>
+<section id="heroes" class="layer" aria-labelledby="hero-title">
+ <img class="backdrop" alt="" src="./journey/quarry.webp" loading="lazy">
+ <canvas class="dust" aria-hidden="true"></canvas>
+ <div class="camp">
+  <h2 id="hero-title"><span data-ar="تعرّف على الأبطال">Meet the heroes</span></h2>
+  <p class="lead"><span data-ar="اختر بطلك وطوّر قدرته الخاصة مع كل مستوى.">Choose a hero and level up their unique power.</span></p>
+  <div class="roster" role="group" aria-label="Choose a hero"><button type="button" data-id="0" aria-label="Pip" title="Pip" aria-pressed="true"><canvas width="32" height="38" aria-hidden="true"></canvas></button><button type="button" data-id="1" aria-label="Fern" title="Fern" aria-pressed="false"><canvas width="32" height="38" aria-hidden="true"></canvas></button><button type="button" data-id="2" aria-label="Kiko" title="Kiko" aria-pressed="false"><canvas width="32" height="38" aria-hidden="true"></canvas></button><button type="button" data-id="3" aria-label="Sol" title="Sol" aria-pressed="false"><canvas width="32" height="38" aria-hidden="true"></canvas></button><button type="button" data-id="4" aria-label="Moss" title="Moss" aria-pressed="false"><canvas width="32" height="38" aria-hidden="true"></canvas></button><button type="button" data-id="5" aria-label="Nova" title="Nova" aria-pressed="false"><canvas width="32" height="38" aria-hidden="true"></canvas></button><button type="button" data-id="6" aria-label="Wizard Cat" title="Wizard Cat" aria-pressed="false"><canvas width="32" height="38" aria-hidden="true"></canvas></button></div>
+  <div class="profile">
+   <div class="stage"><canvas id="hero" width="76" height="59" aria-hidden="true"></canvas></div>
+   <div id="bio" aria-live="polite" aria-atomic="true">
+    <h3 id="hero-name">Pip</h3>
+    <div class="talent"><svg class="ico" viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true"><path fill="#392232" d="M8 0h4v5h3v3h5v4h-5v3h-3v5H8v-5H5v-3H0V8h5V5h3z"/><path fill="#ffbd31" d="M9 2h2v5h2v2h5v2h-5v2h-2v5H9v-5H7v-2H2V9h5V7h2z"/><path fill="#fffcc7" d="M9 6h2v3h3v2h-3v3H9v-3H6V9h3z"/></svg><span id="skill">Ember Rush</span></div>
+    <p id="hero-text">Dash through a crowd of enemies and leave them burning in your wake.</p>
+   </div>
+  </div>
+  <a class="wood choose" href="./game/index.html?hero=0" id="select-hero"><img class="ico" src="./journey/sword.png" alt=""><span>Play as Pip</span></a>
+ </div>
+</section>
+<div class="seam basalt" aria-hidden="true"><canvas></canvas></div>
+<section id="depths" class="layer" aria-labelledby="boss-title">
+ <img class="backdrop" alt="" src="./journey/meridian.webp" loading="lazy">
+ <canvas class="dust" aria-hidden="true"></canvas>
+ <div class="quest">
+  <canvas id="boss" width="116" height="78" aria-hidden="true"></canvas>
+  <h2 id="boss-title"><span data-ar="فيسبر في انتظارك">Vesper awaits</span></h2>
+  <p class="lead"><span data-ar="اهزم الحراس الثلاثة واحمل أختامهم إلى عالم الزوال. لم يتبقَّ بينك وبين بوابة العودة سوى فيسبر.">Defeat three guardians and carry their seals into the Last Meridian. Only Vesper stands between you and the portal home.</span></p>
+  <div class="play-set">
+  <a class="menu sunny" data-play href="./game/index.html"><img class="ico" src="./journey/sword.png" alt=""><span data-ar="العب في المتصفح">Play in browser</span></a>
+  <button class="menu apk" type="button"><svg class="ico" aria-hidden="true" viewBox="0 0 20 20" shape-rendering="crispEdges">
+<path fill="#382334" d="M4 0h2v2h2v1h4V2h2V0h2v3h-1v1h2v3h2v8h-3v2h-2v3h-4v-3h0v3H6v-3H4v-2H1V7h2V4h2V3H4z"/>
+<path fill="#76b942" d="M5 1h1v2H5zm9 0h1v2h-1zM6 4h8v1h1v1h1v2H4V6h1V5h1zM5 9h10v7H5zM2 8h2v6H2zm14 0h2v6h-2zM7 16h2v3H7zm4 0h2v3h-2z"/>
+<path fill="#cdec74" d="M5 6h1V5h8v1H7v2H5zm0 3h10v1H7v5H5zm-3 0h1v4H2z"/><path fill="#32203b" d="M7 6h1v1H7zm5 0h1v1h-1z"/></svg><span data-ar="تحميل APK">Download APK</span></button>
+  <div class="result" role="status"></div>
+</div>
+ </div>
+ <footer><a class="wood" href="#surface"><img class="ico" src="./journey/world.png" alt=""><span data-ar="العودة إلى السطح">Back to the surface</span></a><p>Developed by Maktoom</p></footer>
+</section>
+</main>
+<dialog id="manual" aria-labelledby="help-title">
+ <div class="guide-top"><h2 id="help-title"><span data-ar="طريقة اللعب">How to play</span></h2><button type="button" id="close" aria-label="Close" class="wood square"><img class="ico" src="./journey/close.png" alt=""></button></div>
+ <div class="steps">
+  <div><img class="ico" src="./journey/world.png" alt=""><p><span data-ar="اختر بطلاً وأدخل بذرة العالم. البذرة نفسها تولّد التضاريس نفسها في كل مرة.">Pick a hero and enter a world seed. The same seed brings you back to the same landscape.</span></p></div>
+  <div><img class="ico" src="./journey/pick.png" alt=""><p><span data-ar="اضغط مطولاً على شجرة لجمع الخشب. افتح حقيبتك لصنع معول وابنِ مأوى قبل حلول الليل.">Hold a tree to gather wood. Open your bag to craft a pickaxe and build a shelter before nightfall.</span></p></div>
+  <div><img class="ico" src="./journey/sword.png" alt=""><p><span data-ar="تحرّك بالعصا أو الأزرار. اضغط على السيف للهجوم واليد الصفراء للتفاعل. على الكمبيوتر استخدم A وD للحركة، والمسافة للقفز، وF للهجوم وE للتفاعل.">Move with the stick or direction buttons. Tap the sword to hit and the yellow hand to interact. On a keyboard, use A and D to move, Space to jump, F to hit and E to interact.</span></p></div>
+  <div><img class="ico" src="./journey/group.png" alt=""><p><span data-ar="العب منفرداً أو أنشئ غرفة وشارك الرمز المكوّن من ستة أحرف مع تسعة أصدقاء كحد أقصى. يمكنهم إدخاله في «دخول غرفة».">Play solo, or host a room and share the six-character code with up to nine friends. They can enter it under Join room.</span></p></div>
+ </div>
+ <div class="room-links"><a class="menu sunny" href="https://plouphy.tuftedocean64.chatgpt.site/?play=host"><img class="ico" src="./journey/host.png" alt=""><span data-ar="إنشاء غرفة">Host room</span></a><a class="menu" href="https://plouphy.tuftedocean64.chatgpt.site/?play=join"><img class="ico" src="./journey/group.png" alt=""><span data-ar="دخول غرفة">Join room</span></a></div>
+</dialog>
+<script>
+// Plouphy · Android downloads from GitHub Releases
+(() => {
+  // Leave blank for a normal github.io site. For a custom domain, enter "OWNER/REPOSITORY".
+  const releaseRepository = "";
+  function inferRepository() {
+    const host = /^([a-z0-9-]+)\.github\.io$/i.exec(location.hostname);
+    if (!host) return "";
+    const path = location.pathname.split("/").filter(Boolean);
+    if (path[path.length - 1] === "index.html") path.pop();
+    if (path.length > 1) return "";
+    return host[1] + "/" + (path[0] || location.hostname);
+  }
+  const repo = releaseRepository || inferRepository();
+  // Local file previews and unconfigured custom hosts keep the original download handler.
+  if (!/^[a-zA-Z0-9-]+\/[a-zA-Z0-9_.-]+$/.test(repo) || /\/\.{1,2}$/.test(repo)) return;
+  const url = "https://github.com/" + repo + "/releases/latest/download/Plouphy.apk";
+  // Direct links preserve the artwork and bilingual labels. The original game script is deferred.
+  for (const button of document.querySelectorAll("button.menu.apk")) {
+    const anchor = document.createElement("a");
+    anchor.className = "menu";
+    anchor.href = url;
+    anchor.append(...button.childNodes);
+    button.replaceWith(anchor);
+  }
+})();
+</script>
+</body></html>
